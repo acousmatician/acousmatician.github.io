@@ -1,11 +1,11 @@
-/* Shared EN/CY/FR selector. Destinations are provided by the page-language maps. */
+/* Shared EN/CY/FR/DE selector. Destinations are provided by the page-language maps. */
 (function () {
   "use strict";
   var wrapper = document.querySelector(".wrapper");
   if (!wrapper) return;
   var current = document.documentElement.lang || "en";
-  var names = {en: "English", cy: "Cymraeg", fr: "Français"};
-  var labels = {en: "Language", cy: "Iaith", fr: "Langue"};
+  var names = {en: "English", cy: "Cymraeg", fr: "Français", de: "Deutsch"};
+  var labels = {en: "Language", cy: "Iaith", fr: "Langue", de: "Sprache"};
   var selector = document.querySelector(".language-selector") || document.createElement("details");
   selector.replaceChildren();
   selector.className = "language-selector";
@@ -15,9 +15,9 @@
   selector.appendChild(summary);
   var choices = document.createElement("div");
   choices.className = "language-selector__choices";
-  ["en", "cy", "fr"].forEach(function (code) {
+  ["en", "cy", "fr", "de"].forEach(function (code) {
     if (code === current) return;
-    var attribute = {en: "data-english-url", cy: "data-welsh-url", fr: "data-french-url"}[code];
+    var attribute = {en: "data-english-url", cy: "data-welsh-url", fr: "data-french-url", de: "data-german-url"}[code];
     var destination = document.body.getAttribute(attribute);
     if (!destination) return;
     var option = document.createElement("a");

@@ -1,0 +1,8 @@
+{%- case field -%}
+  {%- when "title" -%}
+    {{- text | replace: "(World Premiere)", "(Uraufführung)" | replace: "(excerpts)", "(Auszüge)" | replace: "(excerpt)", "(Auszug)" | replace: "(complete)", "(vollständig)" -}}
+  {%- when "venue" -%}
+    {{- text | replace: "Brussels", "Brüssel" | replace: "Belgium", "Belgien" | replace: "Germany", "Deutschland" | replace: "France", "Frankreich" | replace: "Austria", "Österreich" | replace: "Switzerland", "Schweiz" | replace: "Italy", "Italien" | replace: "Spain", "Spanien" | replace: "Mexico", "Mexiko" | replace: "Canada", "Kanada" | replace: "Netherlands", "Niederlande" | replace: "Finland", "Finnland" | replace: "Sweden", "Schweden" | replace: "Denmark", "Dänemark" | replace: "Norway", "Norwegen" | replace: "Estonia", "Estland" | replace: "Greece", "Griechenland" | replace: "Ireland", "Irland" | replace: "South Africa", "Südafrika" -}}
+  {%- else -%}
+    {{- text -}}
+{%- endcase -%}

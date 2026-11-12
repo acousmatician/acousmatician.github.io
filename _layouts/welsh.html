@@ -14,11 +14,11 @@
   <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" type="text/css">
   <link href="/css/language-selector.css?v=20261101b" rel="stylesheet">
 
-  <script src="/assets/js/language-selector.js?v=20261104" defer></script>
+  <script src="/assets/js/language-selector.js?v=20261112" defer></script>
 </head>
 
 {% assign english_url = page.english_url | default: page.url %}
-<body data-english-url="{{ english_url | escape }}" data-welsh-url="{{ site.data.welsh_pages[english_url] | escape }}" data-french-url="{{ site.data.french_pages[english_url] | escape }}">
+<body data-english-url="{{ english_url | escape }}" data-welsh-url="{{ site.data.welsh_pages[english_url] | escape }}" data-french-url="{{ site.data.french_pages[english_url] | escape }}" data-german-url="{{ site.data.german_pages[english_url] | escape }}">
   <div class="wrapper">
     {% include cy/site_title.html %}
     {% include cy/menu.html %}
