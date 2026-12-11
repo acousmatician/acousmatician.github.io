@@ -1,7 +1,8 @@
 {% assign work_url = include.work_url | default: page.url %}
 {% assign fields = "title,date,venue,performer" | split: "," %}
+{% assign english_performances = site.data.performances_english_pending | concat: site.data.performances_master %}
 
-{% for performance in site.data.performances_master %}
+{% for performance in english_performances %}
 
   {% assign title_urls = performance["title-url"] | split: " | " %}
   {% if title_urls contains work_url %}
