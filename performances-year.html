@@ -18,10 +18,8 @@ title: Andrew Lewis | Performances
   Keep a year for each CSV row, then display distinct years newest first.
   Preserve CSV order within each year, including partial dates and ranges.
 {%- endcomment -%}
-{%- comment -%} English entries awaiting review before inclusion in the shared performance data. {%- endcomment -%}
-{%- assign english_performances = site.data.performances_english_pending | concat: site.data.performances_master -%}
 {%- capture row_years_text -%}
-  {%- for performance in english_performances -%}
+  {%- for performance in site.data.performances_master -%}
     {%- assign date_text = performance.date | strip -%}
     {%- assign year_suffix = date_text | slice: -4, 4 -%}
     {%- assign year_number = year_suffix | plus: 0 -%}
@@ -58,7 +56,7 @@ a.performance-view-button:hover, a.performance-view-button:focus-visible { backg
 {% else %}
 <h2>{{ year }}</h2>
 {% endif %}
-  {% for performance in english_performances %}
+  {% for performance in site.data.performances_master %}
     {% assign performance_year = row_years[forloop.index0] %}
     {% if performance_year == year %}
 <div class="performance">

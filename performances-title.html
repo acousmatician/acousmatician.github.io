@@ -27,14 +27,13 @@ a.performance-view-button:hover, a.performance-view-button:focus-visible { backg
 }
 </style>
 
-{% assign english_performances = site.data.performances_english_pending | concat: site.data.performances_master %}
 {% assign fields = "date,venue,performer" | split: "," %}
 <div class="performance-section-heading">
   <h2 id="first-work-heading"></h2>
   <a class="performance-view-button" href="performances-year.html">List by Year</a>
 </div>
 <div id="performances-by-title">
-{% for performance in english_performances %}
+{% for performance in site.data.performances_master %}
 <div class="performance" data-work-title="{{ performance.title | escape_once }}" data-work-url="{{ performance['title-url'] | escape_once }}">
       {% for field in fields %}
         {% assign text = performance[field] | strip %}
