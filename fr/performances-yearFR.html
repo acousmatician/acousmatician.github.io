@@ -32,7 +32,7 @@ a.performance-view-button:hover, a.performance-view-button:focus-visible { backg
 <h2>{{ year }}</h2>
 {% endif %} {% for performance in site.data.performances_master %} {% assign performance_year = row_years[forloop.index0] %} {% if performance_year == year %}
 <div class="performance">
-      {% for field in fields %} {% assign text = performance[field] | strip %} {% assign url_column = field | append: "-url" %} {% assign url_text = performance[url_column] | strip %} {% assign urls = url_text | split: " | " %}
+      {% for field in fields %} {% assign text = performance[field] | strip | replace: "(UK Premiere)", "(Première au Royaume-Uni)" %} {% assign url_column = field | append: "-url" %} {% assign url_text = performance[url_column] | strip %} {% assign urls = url_text | split: " | " %}
   <div class="perf-{{ field }}">
         {% if text != "" %} {% if url_text == "" %} {{ text | escape_once }} {% elsif urls.size == 1 %} {% assign href = urls.first | strip %}
             <a href="{{ site.data.french_pages[href] | default: href | escape_once }}">{{ text | escape_once }}</a>

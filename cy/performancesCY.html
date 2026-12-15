@@ -64,7 +64,7 @@ a.performance-view-button:hover, a.performance-view-button:focus-visible { backg
     {% if performance_year == year %}
 <div class="performance">
       {% for field in fields %}
-        {% assign text = performance[field] | strip %}
+        {% assign text = performance[field] | strip | replace: "(UK Premiere)", "(Perfformiad cyntaf yn y DU)" %}
         {% assign url_column = field | append: "-url" %}
         {% assign url_text = performance[url_column] | strip %}
         {% assign urls = url_text | split: " | " %}

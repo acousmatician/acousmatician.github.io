@@ -2,7 +2,7 @@
 
     <div class="performance">
 
-      {% for field in fields %} {% assign text = performance[field] | strip %} {% assign url_column = field | append: "-url" %} {% assign url_text = performance[url_column] | strip %} {% assign urls = url_text | split: " | " %} {% if text != "" %}
+      {% for field in fields %} {% assign text = performance[field] | strip | replace: "(UK Premiere)", "(Première au Royaume-Uni)" %} {% assign url_column = field | append: "-url" %} {% assign url_text = performance[url_column] | strip %} {% assign urls = url_text | split: " | " %} {% if text != "" %}
           <div class="perf-{{ field }}">
 
             {% if url_text == "" %} {{ text | escape }} {% elsif urls.size == 1 %} {% assign href = urls.first | strip %}
